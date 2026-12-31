@@ -1,0 +1,10 @@
+node_modules/
+dashboard/dist/
+test-results/
+playwright-report/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.db
+# extension/dist is kept, so anyone can load the extension without building it.

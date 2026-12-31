@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark pattern test shop</title>
+<meta name="claude:search" content="A made-up online shop full of dark patterns, with a built-in detector. Press scan to outline fake timers, hidden fees, pre-ticked extras and guilt-trip buttons, read why each was flagged, then compare the fair version. Simple dark grey and white look. A demo page for a dark pattern detector.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+:root{--ink:#0e0e10;--dock:80px}
+*{box-sizing:border-box}html{scroll-padding:60px 0 calc(var(--dock) + 16px)}
+body{margin:0;background:#0e0e10 radial-gradient(75% 620px at 72% 0,#55555d,transparent) no-repeat;color:var(--ink);color-scheme:light;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #8a8a92;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{color:#f2f2f3;padding:32px max(20px,calc(50vw - 500px)) 26px}
+#top h1{font-size:clamp(32px,5.4vw,46px);font-weight:800;line-height:1.2;letter-spacing:-.015em;margin:0 0 8px}
+#top p{margin:0;font-size:17px;color:#d2d2d7;max-width:60ch}
+</style>
+<div id="top" data-unmask>
+  <h1 id="head">Test shop</h1>
+  <p id="sub">A made-up shop that uses common dark patterns. Press scan to find them.</p>
+</div>
+<style>
+.stage{perspective:1800px;padding:0 max(14px,calc(50vw - 500px)) calc(var(--dock) + 40px)}
+#shop{position:relative;background:#ececee;border-radius:12px;transform-origin:50% 300px;transition:transform .6s ease,opacity .3s;overflow:hidden}
+#shop.scan{transform:rotateX(5deg) scale(.975)}#shop.away{transform:rotateY(50deg) scale(.95);opacity:0;transition:transform .36s ease-in,opacity .36s}#shop.back{transform:rotateY(-50deg) scale(.95);opacity:0;transition:none}
+#beam{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2}#beam::before{content:"";position:absolute;inset:-140px 0 auto;height:140px;background:linear-gradient(transparent,#0e0e1022);border-bottom:1px solid #0e0e10}
+#shop.scan #beam{opacity:1}#shop.scan #beam::before{animation:sweep 1.2s ease-in-out infinite alternate}@keyframes sweep{to{transform:translateY(calc(75vh + 100px))}}
+.bar{background:#fff;border-bottom:1px solid #d6d6da;padding:14px 20px;display:flex;justify-content:space-between}.bar b{font-weight:600;font-size:18px}
+.in{display:grid;gap:14px;padding:14px}
+.card{background:#fff;border-radius:8px;padding:22px}
+.item{display:grid;gap:22px}.pic{background:#ececee;border-radius:6px;display:grid;place-items:center;min-height:240px}.pic svg{width:min(60%,220px)}
+.card h2{font-size:23px;font-weight:600;line-height:1.25;margin:0 0 4px}.card h3{font-size:18px;font-weight:600;margin:0 0 10px}.card h3:not(:first-child){margin-top:24px}
+.price{font-size:25px;font-weight:600;margin:8px 0 0}.price s{font-size:16px;font-weight:400;color:#5c5c64}.off{color:#3c3c42;font-size:16px;font-weight:500}
+.card p{margin:8px 0}.hot{font-weight:600}
+.time{display:inline-flex;gap:6px;margin:2px 0 8px}.time div{background:#ececee;border-radius:6px;padding:6px 12px;text-align:center}.time strong{display:block;font-size:20px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}.time small{font-size:13px}
+.buy{display:block;width:100%;min-height:48px;border:0;border-radius:8px;background:#0e0e10;color:#fff;font-weight:500;margin-top:14px}
+.no{display:block;margin:12px auto 0;border:0;background:none;color:#c9ced8;font-size:11px}.fair .no{color:var(--ink);font-size:16px;text-decoration:underline;min-height:44px}
+label{display:flex;gap:10px;margin:11px 0}label input{width:18px;height:18px;margin:3px 0 0;accent-color:#0e0e10;flex:none}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 20px;margin:0}dd{margin:0;text-align:right}.sum{font-size:19px;font-weight:600;border-top:1px solid var(--ink);padding-top:10px;margin-top:12px}
+.fair .trick,body:not(.fair) .honest{display:none}
+@media(min-width:760px){.item{grid-template-columns:1fr 1fr}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>*{align-self:stretch}}
+</style>
+<div class="stage"><main id="shop">
+<div id="beam" data-unmask></div>
+<div class="bar"><b>Bazaario</b><span>Cart (1)</span></div>
+<div class="in">
+<section class="card item">
+  <div class="pic"><svg viewBox="0 0 200 180" aria-label="Headphones" role="img"><path d="M34 112V92a66 66 0 0 1 132 0v20" fill="none" stroke="#0b0b0c" stroke-width="14" stroke-linecap="round"/><path d="M44 74a58 58 0 0 1 38-36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/><rect x="16" y="96" width="43" height="68" rx="18" fill="#fff"/><path d="M16 128v18a18 18 0 0 0 18 18h7a18 18 0 0 0 18-18v-18z" fill="#b9b9c0"/><rect x="141" y="96" width="43" height="68" rx="18" fill="#fff"/><path d="M141 128v18a18 18 0 0 0 18 18h7a18 18 0 0 0 18-18v-18z" fill="#b9b9c0"/><rect x="51" y="102" width="14" height="56" rx="7" fill="#0b0b0c"/><rect x="135" y="102" width="14" height="56" rx="7" fill="#0b0b0c"/></svg></div>
+  <div>
+    <h2>SoundPeak wireless headphones</h2>
+    <p>4.3 out of 5 stars, 1,234 ratings</p>
+    <p class="price">₹1,299 <s>₹2,999</s> <span class="off">57% off</span></p>
+    <p>Free delivery by Friday, 9 January</p>
+    <div class="trick">
+      <p class="hot">Hurry! Only 2 left in stock</p>
+      <p>Your price goes up in</p>
+      <div class="time"><div><strong id="h">00</strong><small>HRS</small></div><div><strong id="m">10</strong><small>MINS</small></div><div><strong id="s">00</strong><small>SECS</small></div></div>
+      <p>37 people are viewing this right now</p>
+      <p>Rahul from Pune just bought this 2 minutes ago</p>
+    </div>
+    <div class="honest"><p>In stock</p><p>Sale price until 31 January</p></div>
+    <button class="buy">Buy now</button>
+  </div>
+</section>
+<div class="two in" style="padding:0">
+<section class="card">
+  <h3>Extras</h3>
+  <label class="trick"><input type="checkbox" checked>Add 1 year damage protection for ₹149</label>
+  <label class="trick"><input type="checkbox" checked>Donate ₹10 to our partner charity</label>
+  <label class="trick"><input type="checkbox" checked>Send me offers on WhatsApp</label>
+  <label class="honest"><input type="checkbox">Add 1 year damage protection for ₹149</label>
+  <label class="honest"><input type="checkbox">Send me offers on WhatsApp</label>
+  <h3>Join Bazaario Plus</h3>
+  <p class="trick">Free for 30 days, then ₹299 per month will be charged automatically.</p>
+  <p class="trick">To cancel your membership, call our customer care team between 11 am and 4 pm.</p>
+  <p class="honest">₹299 per month. Cancel online at any time.</p>
+  <button class="buy">Start free trial</button>
+  <button class="no"><span class="trick">No thanks, I prefer paying full price</span><span class="honest">No thanks</span></button>
+</section>
+<section class="card">
+  <h3>Order summary</h3>
+  <dl><dt>Subtotal (1 item)</dt><dd>₹1,299</dd><dt>Delivery</dt><dd>Free</dd></dl>
+  <div class="trick"><p>Convenience fee ₹49</p><p>Platform fee ₹15</p></div>
+  <dl class="sum"><dt>Total</dt><dd id="total">₹1,522</dd></dl>
+  <p class="trick">By placing your order you agree to receive marketing calls from us and our partners.</p>
+  <button class="buy">Place order</button>
+  <button class="no"><span>Skip the extras</span></button>
+</section>
+</div></div>
+</main></div>
+<style>
+#dock{position:fixed;inset:auto 0 0;z-index:5;background:#19191c;border-top:1px solid #333338;color:#f2f2f3;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+#dock .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 max(14px,calc(50vw - 500px))}
+#dock .row button{min-height:44px;padding:4px 16px;border:1px solid #4a4a51;border-radius:8px;background:none;font-size:15px;font-weight:500;transition:background .2s}#dock .row button:hover{background:#2a2a2e}#dock button:disabled{opacity:.55}
+#dock #scan{background:#f2f2f3;border-color:#f2f2f3;color:var(--ink)}#dock #scan:hover{background:#d4d4d9}
+#count{font-weight:500;margin-left:6px}#count em{font-style:normal}
+#deck{list-style:none;margin:0 0 12px;padding:2px max(14px,calc(50vw - 500px));display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 14px;scrollbar-width:none}#deck:empty{display:none}
+#deck li{flex:0 0 270px;height:156px;scroll-snap-align:start;animation:deal .4s calc(var(--i)*30ms) ease-out backwards}@keyframes deal{from{opacity:0;translate:0 14px}}
+.tilt{height:100%;perspective:1100px}.flip{position:relative;height:100%;transform-style:preserve-3d;transition:transform .5s ease}.flip.over{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:10px;padding:14px 16px;text-align:left;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:5px;border:1px solid #3f3f45;overflow:hidden;background:#232327;color:#f2f2f3}
+.front b{font-weight:600}.front q{color:#c4c4ca;line-height:1.4;quotes:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.front small{margin-top:auto;font-size:14px;color:#a2a2aa}
+.rear{transform:rotateY(180deg);line-height:1.4;font-size:14px}.rear strong{font-weight:500}.rear div{margin-top:auto;display:flex;gap:8px}.rear button{min-height:36px;border:1px solid #5c5c64;border-radius:6px;padding:2px 12px;background:none;font-size:14px}
+@media(max-width:560px){#dock .row button{padding:4px 10px;flex:1 1 auto}#count{order:-1;flex:1 0 100%;margin:0}}
+</style>
+<aside id="dock" data-unmask>
+  <ul id="deck" tabindex="0" aria-label="Tricks found"></ul>
+  <div class="row"><button id="scan">Scan this page</button><button id="mode">Show fair version</button><button id="again">Reload</button><button id="hide" hidden>Hide cards</button><span id="count" role="status"></span></div>
+</aside>
+<script src="scanner.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), body = document.body, shop = $('shop'), deck = $('deck')
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms))
+  const NAMES = { false_urgency: ['False urgency', '#1a1a1d', 'Take your time. Come back later and see if the claim changes.'], basket_sneaking: ['Basket sneaking', '#1a1a1d', 'Untick it, then check the total again.'], confirm_shaming: ['Confirm shaming', '#1a1a1d', 'Ignore the wording. Saying no is normal.'], drip_pricing: ['Drip pricing', '#1a1a1d', 'Compare the final total with the first price you saw.'], subscription_trap: ['Subscription trap', '#1a1a1d', 'Check how to cancel before you join.'], forced_action: ['Forced action', '#1a1a1d', 'Look for a way to continue without agreeing.'], interface_interference: ['Interface interference', '#1a1a1d', 'Look closely for small or pale choices.'] }
+  // The dock changes height, so the page leaves the right space under it.
+  const dockSize = new ResizeObserver(() => document.documentElement.style.setProperty('--dock', $('dock').offsetHeight + 'px'))
+  dockSize.observe($('dock'))
+
+  // A fake countdown: it starts from ten minutes on every visit.
+  let left = 600
+  setInterval(() => { left = left > 0 ? left - 1 : 600; $('m').textContent = String(Math.floor(left / 60)).padStart(2, '0'); $('s').textContent = String(left % 60).padStart(2, '0') }, 1000)
+
+  const roll = (from, to, ms, draw) => new Promise(done => {
+    if (calm) { draw(to); return done() }
+    const t0 = performance.now()
+    const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = 1 - (1 - k) ** 3; draw(Math.round(from + (to - from) * e)); k < 1 ? requestAnimationFrame(step) : done() }
+    requestAnimationFrame(step)
+  })
+  const text = (tag, t, cls) => { const e = document.createElement(tag); e.textContent = t; if (cls) e.className = cls; return e }
+
+  function card(f, i, all) {
+    const [name, colour, advice] = NAMES[f.pattern]
+    const li = document.createElement('li'), tilt = text('div', '', 'tilt'), flip = text('div', '', 'flip')
+    li.style.cssText = `--c:${colour};--i:${i}`
+    const front = text('button', '', 'face front'), rear = text('div', '', 'face rear'), row = document.createElement('div')
+    front.append(text('b', name), text('q', f.text), text('small', `${f.n} of ${all.length}`))
+    const show = text('button', 'Show on page'), turn = text('button', 'Flip back')
+    row.append(show, turn)
+    rear.append(text('strong', f.why + (f.source === 'ai' ? ` AI score: ${Math.round(f.score * 100)} of 100.` : '')), text('span', advice), row)
+    rear.inert = true
+    const set = over => { flip.classList.toggle('over', over); front.inert = over; rear.inert = !over; (over ? show : front).focus({ preventScroll: true }) }
+    front.onclick = () => { li.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); set(true); unmask.show(f.id) }
+    turn.onclick = () => set(false)
+    show.onclick = () => unmask.show(f.id)
+    flip.append(front, rear); tilt.append(flip); li.append(tilt)
+    return li
+  }
+  deck.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); deck.scrollBy({ left: d * 280, behavior: 'smooth' }) } }
+
+  const reset = () => { unmask.clear(); deck.replaceChildren(); $('hide').hidden = true; deck.hidden = false; deck.style.display = ''; $('hide').textContent = 'Hide cards' }
+  $('scan').onclick = async () => {
+    $('scan').disabled = $('mode').disabled = true
+    reset()
+    $('count').textContent = 'Scanning…'
+    scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })
+    shop.classList.add('scan')
+    const [r] = await Promise.all([unmask.scan(), wait(2400)])
+    shop.classList.remove('scan')
+    const n = r.findings.length
+    $('count').innerHTML = n ? '<em>0</em> found, adding ₹223 to the bill' : 'Nothing found'
+    if (n) {
+      deck.replaceChildren(...r.findings.map(card))
+      $('hide').hidden = false
+      deck.scrollLeft = 0
+      $('head').textContent = r.findings[0].proof ? 'The countdown restarted' : `${n} dark patterns found`
+      $('sub').textContent = 'Tap a card to see why it was flagged.'
+      await roll(0, n, 900, v => { $('count').firstChild.textContent = v })
+    }
+    $('scan').disabled = $('mode').disabled = false
+  }
+  $('mode').onclick = async () => {
+    $('scan').disabled = $('mode').disabled = true
+    reset()
+    scrollTo({ top: 0 })
+    shop.classList.add('away')
+    await wait(380)
+    const fair = body.classList.toggle('fair')
+    $('head').textContent = fair ? 'The same shop, done fairly' : 'Test shop'
+    $('sub').textContent = fair ? 'Same headphones, ₹223 less. Nothing is added without asking.' : 'A made-up shop that uses common dark patterns. Press scan to find them.'
+    $('mode').textContent = fair ? 'Show dark patterns' : 'Show fair version'
+    $('count').textContent = ''
+    shop.classList.replace('away', 'back')
+    void shop.offsetWidth
+    shop.classList.remove('back')
+    await roll(fair ? 1522 : 1299, fair ? 1299 : 1522, 1100, v => { $('total').textContent = '₹' + v.toLocaleString('en-IN') })
+    $('scan').disabled = $('mode').disabled = false
+  }
+  $('hide').onclick = () => { deck.hidden = !deck.hidden; deck.style.display = deck.hidden ? 'none' : ''; $('hide').textContent = deck.hidden ? 'Show cards' : 'Hide cards' }
+  $('again').onclick = () => location.reload()
+
+}
+</script>
+</body>
+</html>

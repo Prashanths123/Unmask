@@ -1,0 +1,29 @@
+/* Archivo Black Expanded, cut down to the letters in "Unmask" */
+@font-face { font-family: 'Unmask Title'; src: url('./title.woff2') format('woff2'); font-weight: 900; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { position: relative; isolation: isolate; overflow-x: clip; margin: 0; background: #0e0e10; color: #f2f2f3; color-scheme: dark; font: 17px/1.6 Inter, system-ui, sans-serif; }
+/* Soft light from above, over a fine grid that fades out */
+body::before { content: ''; position: absolute; inset: 0 0 auto; height: 1100px; z-index: -1; background: linear-gradient(#ffffff12 1px, transparent 1px) 50% 0 / 56px 56px, linear-gradient(90deg, #ffffff12 1px, transparent 1px) 50% 0 / 56px 56px, radial-gradient(75% 620px at 72% 0, #64646d, transparent), radial-gradient(60% 520px at 0 60%, #36363c, transparent); mask-image: linear-gradient(#000 35%, transparent); -webkit-mask-image: linear-gradient(#000 35%, transparent); }
+body::after { content: ''; position: absolute; inset: auto 0 0; height: 620px; z-index: -1; background: radial-gradient(70% 100% at 50% 100%, #3d3d44, transparent); }
+main { max-width: 1040px; margin: auto; padding: 0 20px 40px; }
+section { padding: clamp(48px, 7vw, 80px) 0; border-top: 1px solid #2c2c31; }
+h1, h2, h3 { font-weight: 700; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 16px; text-wrap: balance; }
+h1 { font-family: 'Unmask Title', 'Arial Black', sans-serif; font-size: min(17.6vw, 198px); font-weight: 900; line-height: .95; letter-spacing: -.045em; margin: 0 0 0 -.05em; color: #fff; } h2 { font-size: clamp(30px, 4.4vw, 42px); font-weight: 800; } h3 { font-size: 20px; }
+p { margin: 0 0 16px; max-width: 60ch; color: #d2d2d7; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 28px; } .row a { min-height: 46px; display: inline-flex; align-items: center; font-weight: 600; }
+.main { background: #f2f2f3; color: #0e0e10; border-radius: 8px; padding: 0 22px; text-decoration: none; transition: background .2s; } .main:hover { background: #d4d4d9; }
+
+.hero { border: 0; display: grid; gap: 44px; } .hero p { font-size: 19px; } .hero .tag { font-size: clamp(27px, 3.8vw, 38px); font-weight: 700; line-height: 1.18; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.preview { perspective: 1200px; } .preview > div { background: #141416; border: 1px solid #55555c; box-shadow: 0 30px 60px -20px #000; border-radius: 12px; padding: 22px; transition: transform .4s ease-out; }
+.hero .cap { font-size: 15px; color: #a2a2aa; margin: 0; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; border-bottom: 1px solid #333338; padding: 14px 0; } .line b { font-size: 14px; font-weight: 500; color: #a2a2aa; } .sum { border: 0; font-weight: 600; font-size: 19px; }
+
+.how { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 28px; counter-reset: n; } .how li { counter-increment: n; border-top: 1px solid #55555c; padding-top: 16px; } .how li::before { content: counter(n); color: #a2a2aa; } .how h3 { margin: 6px 0; } .how p { margin: 0; }
+.steps { padding-left: 1.4em; margin: 24px 0 0; } .steps li { margin: 14px 0; padding-left: 6px; } .steps li::marker { color: #a2a2aa; }
+code { background: #232327; padding: 2px 7px; border-radius: 5px; font-size: 15px; overflow-wrap: anywhere; }
+
+@media (min-width: 800px) { .hero { grid-template-columns: 1fr 1fr; gap: 52px 64px; } .hero h1 { grid-column: 1 / -1; } .hero { align-items: center; } .how { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

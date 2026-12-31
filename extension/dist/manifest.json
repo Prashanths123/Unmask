@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Unmask: Dark Pattern Detector",
+  "short_name": "Unmask",
+  "version": "1.0.0",
+  "description": "Finds tricks on shopping sites, such as fake timers, hidden fees and pre-ticked extras, and explains them.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": { "default_popup": "index.html", "default_title": "Scan this page" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}

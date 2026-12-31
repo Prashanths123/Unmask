@@ -1,0 +1,53 @@
+{
+  "examples": 2340,
+  "pages": 1232,
+  "threshold": 0.8,
+  "precision": 0.987,
+  "recall": 0.914,
+  "f1": 0.949,
+  "auc": 0.992,
+  "categories": {
+    "Misdirection": {
+      "precision": 0.837,
+      "recall": 0.815,
+      "examples": 195
+    },
+    "Not Dark Pattern": {
+      "precision": 0.951,
+      "recall": 0.963,
+      "examples": 1178
+    },
+    "Obstruction": {
+      "precision": 0.889,
+      "recall": 0.889,
+      "examples": 27
+    },
+    "Scarcity": {
+      "precision": 0.988,
+      "recall": 0.955,
+      "examples": 418
+    },
+    "Social Proof": {
+      "precision": 0.964,
+      "recall": 0.955,
+      "examples": 312
+    },
+    "Urgency": {
+      "precision": 0.94,
+      "recall": 0.971,
+      "examples": 210
+    }
+  },
+  "everyday": {
+    "clean_lines": 60,
+    "false_alarms": 5,
+    "dark_lines": 32,
+    "caught": 27
+  },
+  "everyday_without_extra_data": {
+    "clean_lines": 60,
+    "false_alarms": 27,
+    "dark_lines": 32,
+    "caught": 28
+  }
+}
